@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story - Happy Valentine's Day</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Falling Hearts Animation -->
+    <div id="fallingHeartsContainer" class="falling-hearts-container"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">💕 Our Love</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#love-quiz">How much You Know me?</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Animated Confetti -->
+    <section id="hero" class="hero">
+        <div class="confetti-container" id="confettiContainer"></div>
+        <div class="hero-content">
+            <h1>Happy Valentine's Day</h1>
+            <p class="subtitle">To the love of my life</p>
+            <div class="animated-hearts">
+                <span class="heart">❤️</span>
+                <span class="heart">💕</span>
+                <span class="heart">💖</span>
+            </div>
+            <button class="cta-button" onclick="scrollToSection('features')">Explore Our Love</button>
+        </div>
+    </section>
+
+    <!-- Feature 1: Love Counter -->
+    <section id="love-counter" class="love-counter">
+        <h2>Days Together</h2>
+        <div class="counter-display" id="counterDisplay">
+            <div class="counter-item">
+                <span id="days" class="counter-number">0</span>
+                <p>Days</p>
+            </div>
+            <div class="counter-item">
+                <span id="hours" class="counter-number">0</span>
+                <p>Hours</p>
+            </div>
+            <div class="counter-item">
+                <span id="minutes" class="counter-number">0</span>
+                <p>Minutes</p>
+            </div>
+            <div class="counter-item">
+                <span id="seconds" class="counter-number">0</span>
+                <p>Seconds</p>
+            </div>
+        </div>
+        <p class="counter-label">Since we met on: <span id="startDate" class="date-display">November 23, 2025</span></p>
+    </section>
+
+    <!-- Feature 2: Photo Gallery with Slider -->
+    <section id="gallery" class="gallery">
+        <h2>Our Memories</h2>
+        <div class="gallery-container">
+            <div class="slider">
+                <div class="slide fade">
+                    <img src="images/Img1.jpeg" alt="Visiting cutiee's Office">
+                    <p class="slide-caption">Remember the Office Visit? ❤️</p>
+                </div>
+                <div class="slide fade">
+                    <img src="images/Img2.jpeg" alt="Adventure">
+                    <p class="slide-caption">Paneer was tasty.😉</p>
+                </div>
+                <div class="slide fade">
+                    <img src="images/Img3.jpeg" alt="Moments">
+                    <p class="slide-caption">Special Moments 💫</p>
+                </div>
+            </div>
+            <button class="prev" onclick="changeSlide(-1)">❮</button>
+            <button class="next" onclick="changeSlide(1)">❯</button>
+        </div>
+        <div class="dots">
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </section>
+
+    <!-- Feature 3: Interactive Love Quiz -->
+    <section id="love-quiz" class="love-quiz">
+        <h2>How Well Do You Know Me?</h2>
+        <div class="quiz-container">
+            <div class="quiz-question" id="quiz-1">
+                <p class="question">What's my favorite color?</p>
+                <div class="options">
+                
+                    <button class="option" onclick="checkAnswer(this, false)">Red</button>
+                    <button class="option" onclick="checkAnswer(this, true)">Blue</button>
+                    <button class="option" onclick="checkAnswer(this, false)">Green</button>
+                </div>
+            </div>
+            <div class="quiz-question hidden" id="quiz-2">
+                <p class="question">What's my favorite food?</p>
+                <div class="options">
+                    <button class="option" onclick="checkAnswer(this, false)">Biriyani</button>
+                    <button class="option" onclick="checkAnswer(this, true)">Your Cooked Food</button>
+                    <button class="option" onclick="checkAnswer(this, false)">Fast Foods</button>
+                </div>
+            </div>
+            <div class="quiz-question hidden" id="quiz-3">
+                <p class="question">What's my biggest dream?</p>
+                <div class="options">
+                    <button class="option" onclick="checkAnswer(this, false)">Getting a Russian Chick 😂</button>
+                    <button class="option" onclick="checkAnswer(this, false)">Build Ample Money</button>
+                    <button class="option" onclick="checkAnswer(this, true)">Build a future with you + Career</button>
+                </div>
+            </div>
+            <div id="quiz-result" class="quiz-result hidden">
+                <h3 id="resultMessage"></h3>
+                <button onclick="resetQuiz()">Try Again</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature 4: Love Letter Section -->
+    <section id="love-letter" class="love-letter">
+        <h2>A Letter for You</h2>
+        <div class="letter-container">
+            <div class="letter">
+                <p>Dear Rani,</p>
+                <p>Every moment with you feels like a dream come true. From the day we met, you've filled my life with joy, laughter, and endless love. You inspire me to be a better person every single day.</p>
+                <p>I cherish every conversation, every laugh, every quiet moment we share. You are my greatest blessing and my favorite person in this world.</p>
+                <p>On this Valentine's Day, I want you to know how deeply I love you. Thank you for being you.</p>
+                <p>Forever yours,<br>Your Love ❤️</p>
+            </div>
+            <button class="letter-button" onclick="generateRandomMessage()">Generate a Special Message</button>
+        </div>
+    </section>
+
+    <!-- Feature 5: Music Player -->
+    <section id="music-player" class="music-player">
+        <h2>Our Playlist</h2>
+        <div class="player-container">
+            <audio id="audioPlayer" src="music/HisVoice.mp3"></audio>
+            <div class="now-playing">
+                <h3 id="songTitle">Our Love Song</h3>
+                <p id="artistName">My Wife...</p>
+            </div>
+            <div class="player-controls">
+                <div>
+                    <button class="control-btn" onclick="previousSong()">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button id="playPauseBtn" class="control-btn" onclick="togglePlay(this)">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" onclick="nextSong()">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+            <div class="playlist">
+                <h4>Playlist:</h4>
+                <ul id="playlistItems">
+                    <li onclick="playSong(0)">🎵 Our Love Song - His Voice </li>
+                    <li onclick="playSong(1)">🎵 Our Love Song - Her Voice</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature 6: Love Facts Generator -->
+    <section id="love-facts" class="love-facts">
+        <h2>Did You Know?</h2>
+        <div class="facts-container">
+            <div class="fact-card" id="factCard">
+                <p id="factText">Love strengthens your immune system and reduces stress. Science confirms that love is the best medicine!</p>
+            </div>
+            <button class="fact-button" onclick="generateLoveFact()">Next Fact</button>
+        </div>
+    </section>
+
+    <!-- Feature 7: Date Ideas Spinner -->
+    <section id="date-ideas" class="date-ideas">
+        <h2>Let's Go on a Date!</h2>
+        <div class="spinner-container">
+            <div class="spinner" id="dateSpinner">
+                <div class="idea">Visit a Romantic Park</div>
+                <div class="idea">Movie Date</div>
+                <div class="idea">Visit Mandir Together</div>
+                <div class="idea">Trampoline Park</div>
+            </div>
+            <button class="spinner-button" onclick="spinDateIdea()">Spin for Date Idea 🎡</button>
+        </div>
+    </section>
+
+    <!-- Feature 9: Timeline Section -->
+    <section id="timeline" class="timeline">
+        <h2>Our Timeline</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <h3>We Met</h3>
+                    <p>The day 23 Nov'25 that changed my life forever</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <h3>First Kiss</h3>
+                    <p>Saraswati Puja 22 Jan'25 - Car 😏</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <h3>First "I Love You"</h3>
+                    <p>When I knew you were the one - 01 Jan'25</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <h3>Forever Together</h3>
+                    <p>Our greatest adventure is just beginning</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with ❤️ for the love of my life</p>
+        <p>Happy Valentine's Day 2026</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
